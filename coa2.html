@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intel Core i5 · Skylake | A3 architecture poster</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e2e8f0;  
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      padding: 24px;
+    }
+
+    /* A3 sheet on screen (fixed layout, globally scaled down), true A3 handled in @media print */
+    .poster {
+      width: 1400px;                      /* increased design width (more visual breadth) */
+      max-width: 1400px;
+      height: auto;                       /* content controls height */
+      display: flex;
+      flex-direction: column;
+      background: white;                 /* pure white background as requested */
+      box-shadow: 0 20px 40px -12px rgba(0,20,40,0.35), 0 8px 24px -6px rgba(0,35,70,0.2);
+      border-radius: 28px;
+      padding: 32px 36px 36px 36px;
+      transition: all 0.2s;
+      border: 1px solid rgba(0,70,140,0.08);
+      transform: scale(0.45);             /* further zoomed out so full poster fits on screen more easily */
+      transform-origin: top center;
+    }
+
+    @media print {
+      @page {
+        size: A3 portrait;
+        margin: 10mm;        /* small printer margin */
+      }
+
+      html, body {
+        width: 297mm;
+        height: 420mm;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: none;
+        display: block;
+      }
+
+      .poster {
+        width: 100%;
+        max-width: 277mm;    /* page width minus margins */
+        height: auto;
+        box-shadow: none;
+        border-radius: 0;
+        border: none;
+        margin: 0 auto;
+        transform: none;      /* no screen scaling when printing */
+      }
+    }
+
+    /* ---------- HERO section: centered title + right logo ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;   /* left spacer, center title, right logo */
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #0066b3;
+      background: #ffffff;                    /* keep background white */
+      border-radius: 20px 20px 0 0;
+      padding: 16px 0;                         /* remove horizontal padding, controlled by grid */
+    }
+
+    /* left empty column – keeps title perfectly centered */
+    .hero-left {
+      width: 100%;
+    }
+
+    .title-block {
+      text-align: center;                      /* center title + badge */
+    }
+
+    .title-block h1 {
+      font-size: 52px;                          /* slightly larger for emphasis */
+      font-weight: 800;                         /* extra bold */
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #0b1f35, #002856);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .title-block h1 span {
+      font-weight: 600;
+      color: #0077be;
+      -webkit-text-fill-color: #0077be;        /* keep Skylake blue, but bold */
+      font-size: 42px;
+      margin-left: 10px;
+    }
+
+    /* badge with 14nm / 6th Gen / microarchitecture – centered & bold */
+    .title-block .badge {
+      display: inline-block;
+      background: #004a8f;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;                         /* bold */
+      padding: 8px 24px;
+      border-radius: 60px;
+      box-shadow: 0 6px 12px rgba(0,70,150,0.3);
+      letter-spacing: 0.4px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .logo-wrapper {
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 6px 18px rgba(0,45,90,0.12);
+      border: 1px solid #e0ecf9;
+      justify-self: end;                        /* stick to the right within its column */
+      width: fit-content;
+    }
+
+    .logo-wrapper img {
+      height: 90px;                             /* slightly larger for proportion */
+      width: auto;
+      display: block;
+    }
+
+    /* grid system */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: stretch;               /* ensure both cards in the row have equal height */
+    }
+    .full-width {
+      margin-bottom: 16px;
+    }
+
+    /* card style */
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 18px 20px 20px 20px;
+      box-shadow: 0 8px 18px -6px rgba(0, 45, 80, 0.12), 0 2px 6px rgba(0,55,110,0.05);
+      border: 1px solid #e6edf5;
+      transition: all 0.15s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      box-shadow: 0 16px 28px -12px rgba(0,80,140,0.2);
+      border-color: #c0d6eb;
+    }
+
+    .card h2 {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 14px 0;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #006bb3;
+      display: inline-block;
+      color: #10365e;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h2 i {
+      font-style: normal;
+      font-size: 28px;
+    }
+
+    /* images – properly fitted and centered inside cards */
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      background: #fafdff;
+      border: 1px solid #dde5f0;
+      padding: 6px;
+      object-fit: contain;                      /* keep aspect ratio, no distortion */
+      box-shadow: 0 2px 8px rgba(0,30,60,0.05);
+      display: block;                            /* remove extra space */
+      margin: 0 auto;                             /* centered if needed (already width 100%) */
+    }
+
+    .img-caption {
+      font-size: 13px;
+      color: #2c4c73;
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed #b9cde0;
+      line-height: 1.5;
+      background: #f2f8ff;
+      padding: 8px 12px;
+      border-radius: 40px;
+      font-weight: 450;
+    }
+
+    /* team / reference box */
+    .team-section {
+      background: #f3f8ff;
+      border-radius: 28px;
+      padding: 20px 24px;
+      border: 1px solid #cbddec;
+    }
+    .info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px 40px;
+      margin: 10px 0 15px;
+    }
+    .info-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .info-item .tag {
+      font-weight: 700;
+      color: #003870;
+      min-width: 120px;
+      font-size: 16px;
+    }
+    .info-item .value {
+      background: white;
+      padding: 8px 20px;
+      border-radius: 60px;
+      border: 1px solid #b1c9e5;
+      color: #001f3f;
+      min-width: 200px;
+      font-size: 15px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    /* modern table (team) */
+    .team-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+      margin: 20px 0 10px;
+    }
+    .team-table th {
+      text-align: left;
+      font-weight: 600;
+      color: #0a2f54;
+      font-size: 18px;
+      padding: 8px 16px;
+      background: transparent;
+      border-bottom: 2px solid #2273b0;
+    }
+    .team-table td {
+      background: white;
+      padding: 14px 18px;
+      border-radius: 50px;
+      box-shadow: 0 4px 10px -4px rgba(0,55,100,0.15);
+      font-size: 16px;
+      border: 1px solid #d2e2f5;
+    }
+    .team-table td:first-child {
+      font-family: 'SF Mono', 'JetBrains Mono', monospace;
+      font-weight: 500;
+      background: #f3f9ff;
+    }
+
+    /* references block */
+    .ref-block {
+      background: white;
+      border-radius: 48px;
+      padding: 16px 24px;
+      margin-top: 12px;                   /* tighter spacing so content shares space more evenly */
+      border: 1px solid #b9d2ef;
+      box-shadow: 0 6px 12px -8px rgba(0,50,90,0.2);
+    }
+    .ref-block p {
+      font-weight: 700;
+      font-size: 18px;
+      color: #002856;
+      margin-bottom: 12px;
+    }
+    .ref-block ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      list-style: none;
+      padding-left: 0;
+    }
+    .ref-block li {
+      background: #e9f2fc;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-size: 14px;
+      color: #0b3f69;
+      border: 1px solid #a2c2e9;
+      line-height: 1.5;
+      flex: 1 1 auto;
+      max-width: 100%;
+    }
+
+    .small-note {
+      color: #375e86;
+      font-size: 15px;
+      padding-left: 10px;
+    }
+    .footer-note {
+      text-align: right;
+      font-size: 13px;
+      color: #5b7493;
+      margin-top: 25px;
+      border-top: 1px solid #d0e0f0;
+      padding-top: 18px;
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+<div class="poster">
+  <!-- HEADER with centered title + right logo (using 3-column grid) -->
+  <div class="hero">
+    <!-- left spacer column -->
+    <div class="hero-left"></div>
+
+    <!-- center title block (fully centered) -->
+    <div class="title-block">
+      <h1>INTEL CORE I5 <span>(Skylake Architecture)</span></h1>
+      <!-- <div class="badge">14nm · 6th Gen · Microarchitecture</div> -->
+    </div>
+
+    <!-- right logo -->
+    <div class="logo-wrapper">
+      <img src="Images/logo.jpeg" alt="Intel Core i5" onerror="this.src='https://via.placeholder.com/200x85?text=INTEL+i5'">
+    </div>
+  </div>
+  <p style="color: #003870;"><b><i>-> Skylake microarchitecture is the previous generation with improved out-of-order execution, larger buffers, and enhanced memory parallelism. <br><br>
+  -> It features a 14nm process with up to 4 cores for Core i5 models, integrating a dual-channel memory controller and flexible I/O.</i></b><br><br>
+  <!-- two column: architecture diagram + register structure -->
+  <div class="grid-2">
+    <div class="card">
+      <h2><i></i> Architecture diagram</h2>
+      <img src="Images/architecture diagram.jpeg" alt="Skylake arch diagram" onerror="this.src='https://via.placeholder.com/500x280?text=Architecture+Diagram'"><br>
+      <p><b><i>->It features a 14nm process with up to 4 cores for Core i5 models, integrating a dual-channel memory controller and flexible I/O.</p>
+    </div>
+    <div class="card">
+      <h2><i></i> Register structure</h2>
+      <img src="Images/register structure.jpeg" alt="Register file" onerror="this.src='https://via.placeholder.com/500x280?text=Register+Structure'"><br>
+      <p><b><i>-> Skylake inherits the x86-64 register set with 16 general-purpose registers, each 64-bit, plus XMM/YMM registers for SSE/AVX extensions.</i></b></p>
+    </div>
+  </div>
+
+  <!-- two column: ISA + pipeline -->
+  <div class="grid-2">
+    <div class="card">
+      <h2><i></i> Instruction set architecture</h2>
+      <img src="Images/isa.jpeg" alt="x86 ISA" onerror="this.src='https://via.placeholder.com/500x200?text=Prefix+Opcode+ModRM+SIB+Displacement+Immediate'">
+      <br><p><b><i>-> REX is a 64-bit instruction prefix used to enable 64-bit operands and extended registers, whereas RAX is a 64-bit general-purpose accumulator register used to store data and results.</p><br>
+      <p>-> Intel Core i5 processors provide segment registers for legacy memory segmentation and thread-local storage, control registers to manage CPU modes, paging, and interrupts, RIP to track the next instruction, RFLAGS to store condition codes, and SIMD registers (XMM and YMM) to support parallel vector processing for high-performance computation.</p>
+    </div>
+    <div class="card">
+      <h2><i></i> Pipeline stages</h2>
+      <img src="Images/Pipeline.png" alt="Skylake pipeline" onerror="this.src='https://via.placeholder.com/500x300?text=Fetch+Decode+Rename+Dispatch+Execute+Memory+Retire'">
+    </div>
+  </div>
+
+  <!-- full width datapath -->
+  <div class="full-width">
+    <div class="card">
+      <h2><i></i> Datapath</h2>
+      <img src="Images/datapath.jpeg" alt="Detailed datapath" onerror="this.src='https://via.placeholder.com/1000x400?text=Datapath:+Fetch+Decode+...+ROB+Retire'">
+    </div>
+  </div>
+
+  <!-- two column: features + team & references -->
+  <div class="grid-2">
+    <div class="card" style="background-color: white;">
+      <h2><i></i> Features & series</h2>
+      <img src="Images/features.jpeg" alt="Core i5 features U/H/K" onerror="this.src='https://via.placeholder.com/500x350?text=Features:+Multi-core+Turbo+SmartCache+U/H/K+table'">
+    </div>
+    <div class="card" style="background: #f5faff;">
+      <h2><i></i> Team & references</h2>
+      <div style="padding: 6px 0; display: flex; flex-direction: column; gap: 10px; height: 100%; justify-content: space-between;">
+        <!-- references block (cleaned up list tags) -->
+        <div class="ref-block">
+          <p>References</p>
+          <ul>
+            <li>Intel Corporation. (2015). *Intel® 64 and IA-32 Architectures Software Developer Manuals.</li>
+            <li>https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html</li>
+            <li>Intel Corporation. Intel® Core™ i5 Processor Product Specifications. Available at: https://www.intel.com/content/www/us/en/products/details/processors/core/i5.html</li>
+            <li>6th Generation Intel® Core™ Processor Datasheet (Skylake). Intel Resource & Documentation Center</li>
+          </ul>
+        </div>
+
+        <!-- fixed: removed stray </table> tag -->
+        <img src="Images/names.png" alt="Team members / credits" onerror="this.src='https://via.placeholder.com/500x200?text=Project+Team+:+Architecture+Group'">
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="footer-note">
+    Intel Core i5 · Skylake Architecture — A3 poster
+  </div>
+</div>
+
+<!-- note: replace image file names with your actual jpeg/png files -->
+</body>
+</html>
